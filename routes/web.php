@@ -34,6 +34,13 @@ Route::middleware([HandleRedirects::class])->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'show'])->name('storefront.checkout');
     Route::post('/checkout', [CheckoutController::class, 'place'])->name('storefront.checkout.place');
     Route::get('/order/{order}/confirmation', [CheckoutController::class, 'confirmation'])->name('storefront.order.confirmation');
+    Route::get('/about', function () {
+        return view('storefront.about');
+    })->name('storefront.about');
+
+    Route::get('/contact', function () {
+        return view('storefront.contact');
+    })->name('storefront.contact');
 });
 
 Route::get('/api/shipping/areas', [CheckoutController::class, 'areas'])->name('api.shipping.areas');
